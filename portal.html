@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Payment Portal – Sai Yukta Crackers</title>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#d81b72;--deep:#7d0a45;--gold:#ffd84a;--navy:#14134a;--green:#0b7a2a}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Baloo 2',sans-serif;color:var(--navy);background:radial-gradient(ellipse at 50% 0%,#f0368a,#d81b72 45%,#a10c58);min-height:100vh;overflow-x:hidden;position:relative}
+.fw{position:absolute;border-radius:50%;pointer-events:none;background:repeating-conic-gradient(from 0deg,var(--c) 0 2.5deg,transparent 2.5deg 12deg);-webkit-mask-image:radial-gradient(circle,transparent 0 10%,#000 12% 52%,transparent 70%);mask-image:radial-gradient(circle,transparent 0 10%,#000 12% 52%,transparent 70%)}
+.wrap{position:relative;z-index:1;max-width:600px;margin:0 auto;padding:22px 14px 40px}
+header{text-align:center;color:#fff}
+.shop{font-weight:800;letter-spacing:.14em;font-size:15px;color:#ffe9a8}
+h1{font-family:'Alfa Slab One',serif;font-weight:400;margin:2px 0 0;font-size:clamp(30px,9vw,46px);line-height:1.05;color:var(--gold);-webkit-text-stroke:2px var(--deep);paint-order:stroke fill;text-shadow:0 4px 0 var(--deep)}
+.ribbon{display:inline-block;margin-top:10px;background:var(--gold);color:var(--deep);font-weight:800;font-size:18px;border-radius:12px;padding:2px 18px;box-shadow:0 4px 0 var(--deep)}
+.card{background:#fffaf0;border-radius:24px;border:4px solid var(--gold);margin-top:18px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+label{display:block;font-weight:700;margin:8px 0 4px}
+input{width:100%;font:600 17px 'Baloo 2',sans-serif;color:var(--navy);padding:10px 12px;border:2px solid #cfc3d8;border-radius:12px;background:#fff}
+input:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 3px #f9c0dc}
+button,.btn{display:block;width:100%;margin-top:12px;font:800 19px 'Baloo 2',sans-serif;color:#fff;background:linear-gradient(#d4121f,#8a0d18);border:3px solid var(--gold);border-radius:40px;padding:7px;cursor:pointer;box-shadow:0 4px 0 #5c0810;text-align:center;text-decoration:none}
+button:disabled{opacity:.6}
+.btn.wa{background:linear-gradient(#2fd86f,#119a43);box-shadow:0 4px 0 #0a6a2c}
+.nv{background:var(--navy);box-shadow:0 4px 0 #080826}
+.err{display:none;margin-top:12px;background:#fde0e0;color:#8a0d18;border-radius:12px;padding:10px;font-weight:700;text-align:center}
+.hint{font-size:13px;font-weight:600;text-align:center;margin-top:10px}
+#dash{display:none}
+.hello{background:var(--navy);color:#fff;border-radius:18px;padding:14px 16px}
+.hello h2{margin:0;font-family:'Alfa Slab One',serif;font-weight:400;font-size:24px;color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips span{background:#2b2a7a;border-radius:20px;padding:1px 12px;font-weight:600;font-size:14px}
+.chips b{color:var(--gold)}
+.top{display:flex;align-items:center;gap:14px;margin-top:14px}
+.ring{position:relative;width:128px;height:128px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Alfa Slab One',serif;font-size:28px;line-height:1}
+.ring small{font-family:'Baloo 2',sans-serif;font-size:13px;font-weight:700}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1}
+.tile{border-radius:14px;padding:6px 10px;font-weight:600;font-size:13px;line-height:1.15;background:#f3ecf8}
+.tile b{display:block;font-size:19px;margin-top:2px}
+.t-green{background:#d9f7e0;color:#0b5a22}.t-amber{background:#fff1cf;color:#7a4d00}.t-red{background:#fde0e0;color:#8a0d18}
+.sub{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+h3{font-family:'Alfa Slab One',serif;font-weight:400;font-size:21px;margin:18px 2px 6px;color:var(--deep)}
+.mc{background:#fff;border-radius:16px;border:2px solid #e3d9ea;border-left-width:8px;padding:10px 12px;margin-top:10px}
+.mc.paid{border-left-color:#1fb34f}.mc.partial,.mc.pending{border-left-color:#f0a500}.mc.overdue{border-left-color:#d4121f}.mc.upcoming{border-left-color:#8a86d8}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.mh strong{font-size:19px}
+.due{font-size:13px;font-weight:600;color:#6b6890}
+.badge{border-radius:20px;padding:0 12px;font-weight:800;font-size:13px}
+.b-paid{background:#d9f7e0;color:#0b5a22}.b-partial,.b-pending{background:#fff1cf;color:#7a4d00}.b-overdue{background:#fde0e0;color:#8a0d18}.b-upcoming{background:#e8e6ff;color:var(--navy)}
+.pe{margin-top:8px;padding-top:8px;border-top:1px dashed #d8cfe0;display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:14px}
+.pe span{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#7d79a8}
+.pe div{font-weight:700;word-break:break-all}
+.pe .rm{grid-column:1/-1;font-weight:600;color:#7a4d00;background:#fff8e2;border-radius:8px;padding:3px 8px}
+.vc{display:inline-block;border-radius:20px;padding:0 10px;font-size:13px;font-weight:800}
+.v-verified{background:#d9f7e0;color:#0b5a22}.v-pending{background:#fff1cf;color:#7a4d00}.v-rejected{background:#fde0e0;color:#8a0d18}
+.nopay{margin-top:6px;font-size:14px;font-weight:600;color:#6b6890}
+.note{margin-top:14px;border-radius:14px;padding:10px 14px;font-weight:700;background:#fff1cf}
+.stamp{margin-top:14px;text-align:center;font-family:'Alfa Slab One',serif;color:var(--deep);font-size:16px}
+footer{text-align:center;color:#ffe9a8;font-weight:700;margin-top:16px}
+@media print{body{background:#fff}.fw,header,#login,footer,.noprint{display:none!important}.card{box-shadow:none;border:0;margin:0}}
+</style>
+</head>
+<body>
+<div class="fw" style="--c:#ffd84a;width:440px;height:440px;left:-180px;top:-110px"></div>
+<div class="fw" style="--c:#41e0ff;width:380px;height:380px;right:-170px;top:430px"></div>
+<div class="fw" style="--c:#ff9a1f;width:400px;height:400px;left:-190px;top:1000px"></div>
+<div class="wrap">
+<header>
+<div class="shop">🎆 SAI YUKTA CRACKERS 🎇</div>
+<h1>MY PAYMENT PORTAL</h1>
+<div class="ribbon">Diwali 2027 Savings Scheme</div>
+</header>
+
+<div class="card" id="login">
+<form id="f">
+<label for="m">Member Number</label>
+<input id="m" type="text" placeholder="e.g. SYC0001" autocomplete="off" required>
+<label for="p">Mobile Number</label>
+<input id="p" type="tel" maxlength="10" inputmode="numeric" pattern="[0-9]{10}" placeholder="Mobile number registered with us" required>
+<button id="go" type="submit">View My Payments ➜</button>
+</form>
+<div class="err" id="er"></div>
+<div class="hint">Your member number was sent to you on WhatsApp when you registered.</div>
+</div>
+
+<div class="card" id="dash">
+<div class="hello">
+<h2 id="nm"></h2>
+<div class="chips" id="chips"></div>
+</div>
+<div class="top">
+<div class="ring">
+<svg width="128" height="128" viewBox="0 0 128 128"><circle cx="64" cy="64" r="54" fill="none" stroke="#e6dcef" stroke-width="14"/><circle id="arc" cx="64" cy="64" r="54" fill="none" stroke="#1fb34f" stroke-width="14" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="339.3"/></svg>
+<div><span id="pct">0%</span><small>paid</small></div>
+</div>
+<div class="tiles">
+<div class="tile t-green">Total paid (verified)<b id="tp"></b></div>
+<div class="tile t-red">Balance to pay<b id="bl"></b></div>
+<div class="tile t-amber">Awaiting verification<b id="pn"></b></div>
+<div class="tile">Scheme total<b id="sc"></b></div>
+</div>
+</div>
+<div class="sub">
+<div class="tile">Months paid<b id="mp"></b></div>
+<div class="tile">Extra bonus<b id="bo"></b></div>
+<div class="tile">Cracker value<b id="cv"></b></div>
+</div>
+
+<h3>Month-wise payments</h3>
+<div id="months"></div>
+<div class="note" id="nt"></div>
+<div class="stamp">✔ Verified by Sai Yukta Crackers</div>
+<button class="noprint" type="button" onclick="window.print()">Print / Save as PDF</button>
+<a class="btn wa noprint" href="https://wa.me/919677962971">Need help? WhatsApp us</a>
+<button class="noprint nv" type="button" id="back">Check another account</button>
+</div>
+<footer>9677962971 · Safety · Quality · Tradition</footer>
+</div>
+
+<script>
+// PASTE the Web App URL of the PAYMENTS sheet's Apps Script (ends with /exec).
+// This is a different URL from the registration form's.
+const SCRIPT_URL = "PASTE_YOUR_PAYMENTS_WEB_APP_URL_HERE";
+const $ = id => document.getElementById(id);
+const inr = n => '₹' + Number(n).toLocaleString('en-IN');
+const err = t => { $('er').textContent = t; $('er').style.display = 'block'; };
+function el(tag, cls, text, parent) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+
+$('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('er').style.display = 'none';
+  if (SCRIPT_URL.startsWith('PASTE')) return err('Portal is not connected yet.');
+  const btn = $('go'); btn.disabled = true; btn.textContent = 'Checking…';
+  try {
+    const q = new URLSearchParams({action:'portal', member:$('m').value.trim(), mobile:$('p').value.trim()});
+    const d = await (await fetch(SCRIPT_URL + '?' + q)).json();
+    if (!d.ok) err(d.error || 'Could not load your details.'); else show(d);
+  } catch (x) { err('Could not load. Check your internet and try again.'); }
+  btn.disabled = false; btn.textContent = 'View My Payments ➜';
+});
+
+function status(m, plan) {
+  const s = k => m.payments.filter(p => p.status.toLowerCase() === k).reduce((t, p) => t + p.amount, 0);
+  const ver = s('verified'), pen = s('pending');
+  if (plan > 0 && ver >= plan) return ['paid', '✔ Paid & Verified'];
+  if (ver > 0) return ['partial', 'Partly paid'];
+  if (pen > 0) return ['pending', '⏳ Awaiting verification'];
+  if (m.payments.some(p => p.status.toLowerCase() === 'rejected')) return ['overdue', '✖ Payment rejected'];
+  if (m.dueIso && new Date(m.dueIso + 'T23:59:59') < new Date()) return ['overdue', 'Overdue'];
+  return ['upcoming', 'Upcoming'];
+}
+
+function show(d) {
+  const me = d.member, t = d.totals;
+  $('nm').textContent = 'Hello, ' + me.name + ' 👋';
+  const ch = $('chips'); ch.textContent = '';
+  [['Member No', me.id], ['Mobile', '••••••' + me.last4], ['Plan', inr(me.plan) + ' / month'], me.payDay ? ['Pay on', 'day ' + me.payDay + ' (by the 10th)'] : null]
+    .filter(Boolean).forEach(([k, v]) => { const s = el('span', '', k + ': ', ch); el('b', '', v, s); });
+
+  const pct = t.scheme ? Math.min(t.verified / t.scheme, 1) : 0;
+  $('arc').style.strokeDashoffset = 339.3 * (1 - pct);
+  $('pct').textContent = Math.round(pct * 100) + '%';
+  $('tp').textContent = inr(t.verified); $('bl').textContent = inr(t.balance);
+  $('pn').textContent = inr(t.pending);  $('sc').textContent = inr(t.scheme);
+  $('bo').textContent = '+' + inr(t.bonus); $('cv').textContent = inr(t.cracker);
+
+  const box = $('months'); box.textContent = '';
+  let paidMonths = 0;
+  d.months.forEach(m => {
+    const [cls, label] = status(m, me.plan);
+    if (cls === 'paid') paidMonths++;
+    const c = el('div', 'mc ' + cls, undefined, box);
+    const h = el('div', 'mh', undefined, c);
+    const l = el('div', '', undefined, h);
+    el('strong', '', m.label, l);
+    el('div', 'due', 'Due by ' + m.dueText, l);
+    el('span', 'badge b-' + cls, label, h);
+    if (!m.payments.length) { el('div', 'nopay', 'No payment recorded yet.', c); return; }
+    m.payments.forEach(p => {
+      const g = el('div', 'pe', undefined, c);
+      [['Payment date', p.date || '–'], ['Amount', inr(p.amount)], ['Paid through', p.mode || '–'], ['Transaction ID', p.txn || '–']]
+        .forEach(([k, v]) => { const x = el('div', '', undefined, g); el('span', '', k, x); x.appendChild(document.createTextNode(v)); });
+      const x = el('div', '', undefined, g); el('span', '', 'Verification', x);
+      const st = p.status.toLowerCase();
+      el('i', 'vc v-' + (['verified','rejected'].includes(st) ? st : 'pending'), st === 'verified' ? '✔ Verified' : st === 'rejected' ? '✖ Rejected' : '⏳ Pending', x).style.fontStyle = 'normal';
+      if (p.remarks) el('div', 'rm', p.remarks, g);
+    });
+  });
+  $('mp').textContent = paidMonths + ' of ' + d.months.length;
+  $('nt').textContent = (d.months.length && paidMonths >= d.months.length)
+    ? '🎉 All ' + d.months.length + ' months are paid and verified! You are eligible for the Extra Bonus of ' + inr(t.bonus) + '. We will contact you for online cracker selection.'
+    : 'Pay by the 10th of every month. Bonus and benefits apply only after all ' + d.months.length + ' months are paid. Payments show here as "Verified" once we have checked them.';
+  $('login').style.display = 'none'; $('dash').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+$('back').addEventListener('click', () => { $('dash').style.display = 'none'; $('login').style.display = 'block'; $('f').reset(); });
+</script>
+</body>
+</html>
